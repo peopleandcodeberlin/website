@@ -25,7 +25,8 @@
 				</p>
 				<p class="label legal">
 					<a href="/imprint">Imprint</a> / <a href="/privacy">Privacy</a> /
-					<a href="/code-of-conduct">Code of conduct</a>
+					<a href="/code-of-conduct">Code of conduct</a> /
+					<a href="/components">Components</a>
 				</p>
 			</div>
 		</div>
