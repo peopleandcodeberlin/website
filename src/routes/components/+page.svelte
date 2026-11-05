@@ -12,6 +12,8 @@
 	import OilSlick from '#lib/components/lab/OilSlick.svelte';
 	import TiltCard from '#lib/components/lab/TiltCard.svelte';
 	import GooTabs from '#lib/components/lab/GooTabs.svelte';
+	import ChromeDissolve from '#lib/components/lab/ChromeDissolve.svelte';
+	import ChromeLattice from '#lib/components/lab/ChromeLattice.svelte';
 	import orbitUrl from '#lib/assets/art/orbit.jpg';
 	import heroUrl from '#lib/assets/art/hero-loop.jpg';
 	import latticeUrl from '#lib/assets/art/lattice.jpg';
@@ -43,6 +45,47 @@
 		runs live in the browser: WebGL shaders for the metal, canvas and CSS for the pixels.
 	</p>
 	<p class="label muted">Not linked from the menu / for the team to pick from</p>
+</section>
+
+<!-- MERGED -->
+<section class="wrap block">
+	<header class="bh">
+		<span class="label">00</span>
+		<h2>Merged: metal that turns into pixels</h2>
+		<p class="muted">
+			One material at two resolutions. The pixels are made of the same chrome, lit by the same studio,
+			so the reflections carry across. Live three.js, move your mouse over them.
+		</p>
+	</header>
+
+	<div class="mock">
+		<div class="mock-copy">
+			<p class="label">Berlin / 21–22 May 2027 / unconference</p>
+			<p class="mock-h">People<br />and code.</p>
+			<p class="muted">In context: the hero with a live ring instead of the static render.</p>
+		</div>
+		<div class="mock-art">
+			<ChromeDissolve shape="ring" />
+		</div>
+	</div>
+
+	<div class="grid" style="margin-top: 1rem">
+		<Specimen name="Chrome snake → pixels" use="Section transitions, wide banners" tone="bare" span={2} tall>
+			<div class="fill field"><ChromeDissolve shape="snake" shadow={false} label="A chrome tube whose end dissolves into chrome cubes" /></div>
+		</Specimen>
+		<Specimen name="Assembling ring" use="Loading, 'coming soon', registration opening" tone="bare" tall>
+			<div class="fill field"><ChromeDissolve shape="ring" direction="in" cells={90} label="Chrome cubes flowing in to form a ring" /></div>
+		</Specimen>
+		<Specimen name="Shared orbit, crumbling" use="Community section" tone="bare" tall>
+			<div class="fill field"><ChromeDissolve shape="knot" cells={160} flow={1.2} label="A chrome knot partly dissolving into cubes" /></div>
+		</Specimen>
+		<Specimen name="Liquid lattice" use="Programming section, interactive hero alternative" tone="bare" span={2} tall>
+			<div class="fill field"><ChromeLattice /></div>
+		</Specimen>
+		<Specimen name="Liquid plus" use="Logo moment, 404, footer" tone="bare" tall>
+			<div class="fill field"><ChromeLattice n={15} mask="plus" melt={false} label="The PeaC plus made of rippling chrome cubes" /></div>
+		</Specimen>
+	</div>
 </section>
 
 <!-- LIQUID BUTTONS -->
@@ -313,6 +356,43 @@
 		font-size: var(--step-1);
 		color: var(--ink-2);
 		max-width: 44rem;
+	}
+
+	.mock {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		border: 1px solid var(--line);
+		min-height: 560px;
+	}
+	.mock-copy {
+		display: flex;
+		flex-direction: column;
+		gap: 1.4rem;
+		padding: 2.5rem 2rem;
+		background: var(--paper);
+	}
+	.mock-h {
+		font-family: var(--display);
+		font-weight: 600;
+		font-size: clamp(3rem, 6vw, 5.5rem);
+		text-transform: uppercase;
+		line-height: 0.92;
+		letter-spacing: -0.035em;
+	}
+	.mock-art {
+		position: relative;
+		background: var(--field);
+		min-height: 420px;
+	}
+	.fill {
+		position: absolute;
+		inset: 0;
+	}
+	.fill.field {
+		background: var(--field);
+	}
+	:global(.spec .stage.bare.tall) {
+		position: relative;
 	}
 
 	.block {
@@ -748,7 +828,8 @@
 		.grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.play {
+		.play,
+		.mock {
 			grid-template-columns: 1fr;
 		}
 	}
