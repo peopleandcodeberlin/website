@@ -53,27 +53,27 @@
 				<span role="rowheader" class="meal">{meal}</span>
 				{#each days as day (day)}
 					{@const p = find(day, meal)}
-					<article class="pkg" role="cell">
+					<div class="pkg" role="cell">
 						<div class="pkg-top">
 							<span class="label t">{p.time}</span>
 							<span class="label status">Open</span>
 						</div>
 						<h3>{day} {meal.toLowerCase()}</h3>
 						<p>{p.text}</p>
-					</article>
+					</div>
 				{/each}
 			</div>
 		{/each}
 		<div class="row" role="row">
 			<span role="rowheader" class="meal">Snacks & drinks</span>
-			<article class="pkg wide" role="cell">
+			<div class="pkg wide" role="cell">
 				<div class="pkg-top">
 					<span class="label t">{snacks.time} / both days</span>
 					<span class="label status">Open</span>
 				</div>
 				<h3>Snacks & drinks</h3>
 				<p>{snacks.text}</p>
-			</article>
+			</div>
 		</div>
 	</div>
 </section>
