@@ -116,11 +116,24 @@
 		mat.defines = { USE_UV: '' };
 		mat.onBeforeCompile = (sh) => {
 			sh.uniforms.uMask = { value: mask };
+			sh.vertexShader = sh.vertexShader
+				.replace('#include <common>', '#include <common>\nattribute vec3 aCap;\nvarying vec3 vCapN;')
+				.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCapN = normalize(normalMatrix * aCap);');
 			sh.fragmentShader = sh.fragmentShader
-				.replace('#include <common>', '#include <common>\nuniform sampler2D uMask;')
+				.replace('#include <common>', '#include <common>\nuniform sampler2D uMask;\nvarying vec3 vCapN;')
 				.replace(
 					'#include <clipping_planes_fragment>',
 					'#include <clipping_planes_fragment>\nif (texture2D(uMask, vUv).r > 0.5) discard;'
+				)
+				// Looking through a hole we see the inside of the tube. Shade those back faces as the
+				// flat cut face of a solid bar instead, so the object reads as solid metal.
+				.replace(
+					'#include <normal_fragment_begin>',
+					'#include <normal_fragment_begin>\nif (!gl_FrontFacing) { normal = normalize(normalize(vCapN) + vec3(0.0, 0.15, 0.7)); nonPerturbedNormal = normal; }'
+				)
+				.replace(
+					'#include <lights_physical_fragment>',
+					'#include <lights_physical_fragment>\nif (!gl_FrontFacing) { material.roughness = max(material.roughness, 0.28); diffuseColor.rgb *= 0.92;\n#ifdef USE_IRIDESCENCE\nmaterial.iridescence = 0.0;\n#endif\n}'
 				);
 		};
 		const group = new THREE.Group();
@@ -138,6 +151,19 @@
 		const grid = new Map<string, number>();
 		for (let i = 0; i < pos.count; i++) grid.set(`${Math.round(uv.getX(i) * S.US)},${Math.round(uv.getY(i) * S.VS)}`, i);
 		const at = (u: number, v: number) => grid.get(`${Math.round(u * S.US)},${Math.round(v * S.VS)}`) ?? 0;
+
+		// per-vertex cut-face direction: along the tube, pointing towards the dissolving side
+		const cap = new Float32Array(pos.count * 3);
+		const a = new THREE.Vector3(), b = new THREE.Vector3();
+		for (let i = 0; i < pos.count; i++) {
+			const u = uv.getX(i), v = uv.getY(i), du = 1 / S.US;
+			a.fromBufferAttribute(pos, at(Math.min(1, u + du), v));
+			b.fromBufferAttribute(pos, at(Math.max(0, u - du), v));
+			const g = S.amount(Math.min(1, u + 0.01)) - S.amount(Math.max(0, u - 0.01));
+			a.sub(b).normalize().multiplyScalar(g >= 0 ? 1 : -1);
+			cap.set([a.x, a.y, a.z], i * 3);
+		}
+		S.geo.setAttribute('aCap', new THREE.BufferAttribute(cap, 3));
 
 		type Cell = { p: THREE.Vector3; q: THREE.Quaternion; n: THREE.Vector3; seed: number; h: number; amount: number; size: number; axis: THREE.Vector3 };
 		const cellList: Cell[] = [];
