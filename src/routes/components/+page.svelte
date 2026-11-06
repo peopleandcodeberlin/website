@@ -74,10 +74,10 @@
 			<div class="fill field"><ChromeDissolve shape="snake" shadow={false} label="A chrome tube whose end dissolves into chrome cubes" /></div>
 		</Specimen>
 		<Specimen name="Assembling ring" use="Loading, 'coming soon', registration opening" tone="bare" tall>
-			<div class="fill field"><ChromeDissolve shape="ring" direction="in" cells={90} label="Chrome cubes flowing in to form a ring" /></div>
+			<div class="fill field"><ChromeDissolve shape="ring" direction="in" label="Chrome cubes flowing in to form a ring" /></div>
 		</Specimen>
 		<Specimen name="Shared orbit, crumbling" use="Community section" tone="bare" tall>
-			<div class="fill field"><ChromeDissolve shape="knot" cells={160} flow={1.2} label="A chrome knot partly dissolving into cubes" /></div>
+			<div class="fill field"><ChromeDissolve shape="knot" flow={1.2} label="A chrome knot partly dissolving into cubes" /></div>
 		</Specimen>
 		<Specimen name="Liquid lattice" use="Programming section, interactive hero alternative" tone="bare" span={2} tall>
 			<div class="fill field"><ChromeLattice /></div>
