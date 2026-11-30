@@ -2,7 +2,7 @@
 
 Website for **PeaC – People and Code**, a low-AI unconference in Berlin, 21–22 May 2027.
 
-SvelteKit 3 + Svelte 5, fully prerendered with `adapter-static`. No CMS, no tracking, fonts self-hosted.
+SvelteKit 3 + Svelte 5, fully prerendered with `adapter-static`.
 
 ## Develop
 
@@ -13,21 +13,6 @@ pnpm check      # svelte-check / types
 pnpm build      # static site in ./build
 pnpm preview    # serve the build
 ```
-
-## Where things live
-
-| What | Where |
-| --- | --- |
-| Event facts (dates, capacity, venue, contact, repo link) | `src/lib/content.ts` → `site` |
-| Schedule, sponsoring packages, sample sessions, rooms | `src/lib/content.ts` |
-| Design tokens (colours, type scale, spacing) | `src/app.css` |
-| Components (header, footer, pixel motif, wiki card, …) | `src/lib/components/` |
-| Pages | `src/routes/*/+page.svelte` |
-| Chrome / oil-slick artwork | `src/lib/assets/art/*.jpg` |
-| Artwork renderer | `tools/chrome-lab/index.html` |
-
-Undecided values in `site` are `null` and render as "TBA" or a "coming soon" note
-(`venue`, `contactEmail`, `repoUrl`). Fill them in and the pages update.
 
 ## Before going live
 
