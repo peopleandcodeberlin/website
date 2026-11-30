@@ -1,12 +1,11 @@
 <script lang="ts">
 	import { nav, site } from '#lib/content.ts';
-	import Mark from './Mark.svelte';
+	import ChromeLattice from './lab/ChromeLattice.svelte';
 </script>
 
 <footer class="footer">
 	<div class="wrap">
 		<div class="top">
-			<p class="motto"><Mark size={20} /> Curiosity without ego. The joy of building together.</p>
 			<ul class="links">
 				{#each nav as item (item.href)}
 					<li><a class="label" href={item.href}>{item.label}</a></li>
@@ -16,17 +15,23 @@
 		</div>
 
 		<div class="bottom">
-			<p class="word" aria-label="PeaC">PeaC<span class="caret" aria-hidden="true">_</span></p>
+			<div class="lockup">
+				<div class="plus">
+					<ChromeLattice n={15} mask="plus" melt={false} hint={false} shadow={false} zoom={1.2} label="The PeaC plus made of rippling chrome cubes" />
+				</div>
+				<a class="word" href="/" aria-label="PeaC, People and Code: home">PeaC</a>
+			</div>
 			<div class="meta">
 				<p class="label">{site.city} / {site.dates.short}</p>
 				<p class="label muted">
-					{site.price} / {site.capacity} people / venue {site.venue ?? 'TBA'}<br />
-					Artwork rendered in code, no image generators
+					Artwork rendered in code, no image generators<br />
+					Photos from our partner conference
+					<a href="https://jscraftcamp.org" target="_blank" rel="noopener noreferrer">JSCC 2026 ↗</a>
 				</p>
 				<p class="label legal">
 					<a href="/imprint">Imprint</a> / <a href="/privacy">Privacy</a> /
 					<a href="/code-of-conduct">Code of conduct</a> /
-					<a href="/components">Components</a>
+					<a href="/components">Components</a> / <a href="/identity">Identity</a>
 				</p>
 			</div>
 		</div>
@@ -42,15 +47,9 @@
 	.top {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: 1.2rem 2rem;
 		align-items: center;
-	}
-	.motto {
-		display: flex;
-		align-items: center;
-		gap: 0.8rem;
-		font-size: 0.9375rem;
 	}
 	.links {
 		list-style: none;
@@ -86,13 +85,23 @@
 		letter-spacing: -0.055em;
 		margin-left: -0.04em;
 	}
-	.caret {
-		animation: caret 1.1s steps(1, end) infinite;
+	.lockup {
+		display: flex;
+		align-items: center;
+		min-width: 0;
 	}
-	@keyframes caret {
-		50% {
-			opacity: 0;
-		}
+	.word {
+		color: inherit;
+		text-decoration: none;
+	}
+	.plus {
+		flex: none;
+		width: clamp(160px, 4rem + 18vw, 330px);
+		aspect-ratio: 1;
+		margin-right: clamp(0.5rem, 2vw, 2rem);
+	}
+	.plus :global(.lattice) {
+		min-height: 0;
 	}
 	.meta {
 		display: grid;

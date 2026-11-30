@@ -15,6 +15,8 @@ export const site = {
 	},
 	registrationOpens: 'February 2027',
 	capacity: '50–100',
+	/** Places on the registration grid; each participants/*.json fills one. */
+	spots: 80,
 	price: 'Free',
 	contactEmail: null as string | null,
 	repoUrl: null as string | null

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	type Props = { eyebrow: string; title: string; lede?: string; art?: Snippet; children?: Snippet };
+	type Props = { eyebrow?: string; title: string; lede?: string; art?: Snippet; children?: Snippet };
 	let { eyebrow, title, lede, art, children }: Props = $props();
 </script>
 
 <section class="page-hero" class:has-art={!!art}>
 	<div class="wrap inner">
 		<div class="copy">
-			<p class="label">{eyebrow}</p>
+			{#if eyebrow}<p class="label">{eyebrow}</p>{/if}
 			<h1>{title}</h1>
 			{#if lede}<p class="lede">{lede}</p>{/if}
 			{@render children?.()}
@@ -31,6 +31,11 @@
 	}
 	.has-art .inner {
 		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		padding-block: 0;
+		align-items: stretch;
+	}
+	.has-art .copy {
+		align-content: center;
 		padding-block: clamp(2.5rem, 5vw, 4rem);
 	}
 	.copy {
@@ -50,15 +55,26 @@
 		max-width: 40rem;
 	}
 	.art {
+		position: relative;
 		background: var(--field);
 		overflow: hidden;
+		min-height: 360px;
 	}
 	.art :global(img) {
+		position: absolute;
+		inset: 0;
 		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 	@media (max-width: 860px) {
 		.has-art .inner {
 			grid-template-columns: 1fr;
+			padding-bottom: var(--gutter);
+		}
+		.art {
+			aspect-ratio: 4 / 3;
+			min-height: 0;
 		}
 	}
 </style>

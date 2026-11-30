@@ -10,7 +10,6 @@
 />
 
 <PageHero
-	eyebrow="Code of conduct / adapted from the Berlin Code of Conduct"
 	title="Be kind. Make room."
 	lede="PeaC only works if everyone feels safe enough to be a beginner in front of others. This code of conduct applies to everyone: participants, hosts, organisers, volunteers and sponsors."
 />

@@ -34,8 +34,8 @@ Undecided values in `site` are `null` and render as "TBA" or a "coming soon" not
 - [ ] Imprint (`/imprint`) and privacy (`/privacy`) need the real legal details
 - [ ] `site.contactEmail`, `site.repoUrl`, `site.venue`
 - [ ] Absolute `og:image` URL once the domain exists (`src/lib/components/Seo.svelte`)
-- [ ] Replace the photo placeholders (`PhotoPlaceholder`) with real event photos
-- [ ] Remove the "Draft site" bar in `src/lib/components/Header.svelte`
+- [x] Real event photos (`src/lib/assets/photos`, from JSCraftCamp)
+- [x] Remove the "Draft site" bar in `src/lib/components/Header.svelte`
 
 ## Artwork
 

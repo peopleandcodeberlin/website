@@ -105,27 +105,30 @@ void main(){
 			gl.uniform3f(uMouse, mx, my, inf);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 		};
+		// listens on the window, so the oil still reacts when text or buttons are layered over it
 		const move = (e: PointerEvent) => {
 			const r = wrap!.getBoundingClientRect(), d = canvas!.width / r.width;
+			const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+			tinf = inside ? 1 : 0;
+			if (!inside) return;
 			tx = (e.clientX - r.left) * d;
 			ty = (r.bottom - e.clientY) * d;
-			tinf = 1;
 		};
 		const leave = () => (tinf = 0);
 		const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
 		io.observe(wrap);
 		const ro = new ResizeObserver(resize);
 		ro.observe(wrap);
-		wrap.addEventListener('pointermove', move);
-		wrap.addEventListener('pointerleave', leave);
+		addEventListener('pointermove', move);
+		document.addEventListener('pointerleave', leave);
 		resize();
 		raf = requestAnimationFrame(frame);
 		return () => {
 			cancelAnimationFrame(raf);
 			io.disconnect();
 			ro.disconnect();
-			wrap?.removeEventListener('pointermove', move);
-			wrap?.removeEventListener('pointerleave', leave);
+			removeEventListener('pointermove', move);
+			document.removeEventListener('pointerleave', leave);
 		};
 	});
 </script>

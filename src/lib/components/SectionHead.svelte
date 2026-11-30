@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	type Props = { eyebrow: string; aside?: string; level?: 'h1' | 'h2'; children: Snippet };
+	type Props = { eyebrow?: string; aside?: string; level?: 'h1' | 'h2'; children: Snippet };
 	let { eyebrow, aside, level = 'h2', children }: Props = $props();
 </script>
 
 <div class="head">
 	<div class="main">
-		<p class="label eyebrow">{eyebrow}</p>
+		{#if eyebrow}<p class="label eyebrow">{eyebrow}</p>{/if}
 		<svelte:element this={level} class="title">{@render children()}</svelte:element>
 	</div>
 	{#if aside}<p class="label muted aside">{aside}</p>{/if}

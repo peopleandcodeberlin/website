@@ -13,7 +13,7 @@
 
 <style>
 	.mark {
-		fill: var(--lime);
+		fill: var(--mark-color, var(--lime));
 		flex: none;
 	}
 </style>

@@ -8,8 +8,16 @@
 	import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 	import { studioEnvironment, contactShadow, chromeMaterial, makeRenderer } from '#lib/lab/studio.ts';
 
-	type Props = { n?: number; mask?: 'square' | 'plus'; melt?: boolean; label?: string };
-	let { n = 16, mask = 'square', melt = true, label = 'A grid of chrome cubes rippling like liquid' }: Props = $props();
+	type Props = { n?: number; mask?: 'square' | 'plus'; melt?: boolean; hint?: boolean; zoom?: number; shadow?: boolean; label?: string };
+	let {
+		n = 16,
+		mask = 'square',
+		melt = true,
+		hint = true,
+		zoom = 1,
+		shadow = true,
+		label = 'A grid of chrome cubes rippling like liquid'
+	}: Props = $props();
 
 	let wrap = $state<HTMLElement>();
 	let canvas = $state<HTMLCanvasElement>();
@@ -46,15 +54,18 @@
 		const sh = contactShadow(0.28);
 		sh.position.y = -0.55;
 		sh.scale.set(size * 1.6, size * 1.6, 1);
-		scene.add(sh);
+		if (shadow) scene.add(sh);
 
 		const resize = () => {
 			const W = wrap!.clientWidth, H = wrap!.clientHeight;
 			renderer.setSize(W, H, false);
 			camera.aspect = W / H;
-			const d = 5.4 / Math.min(1, camera.aspect * 0.9);
+			// zoom > 1 moves the camera back, e.g. to fit the whole plus in a tight box
+			const d = (5.4 * zoom) / Math.min(1, camera.aspect * 0.9);
 			camera.position.set(d * 0.45, d * 0.48, d * 0.78);
-			camera.lookAt(0.2, -0.15, 0);
+			// the plus is centred in its box; the square grid leaves room for its molten edge
+			if (mask === 'plus') camera.lookAt(0, -0.2, 0);
+			else camera.lookAt(0.2, -0.15, 0);
 			camera.updateProjectionMatrix();
 		};
 		const ro = new ResizeObserver(resize);
@@ -151,7 +162,7 @@
 
 <div class="lattice" bind:this={wrap} role="img" aria-label={label}>
 	<canvas bind:this={canvas}></canvas>
-	<span class="label hint">Move and click</span>
+	{#if hint}<span class="label hint">Move and click</span>{/if}
 </div>
 
 <style>

@@ -5,7 +5,7 @@
 
 <Seo title="Imprint" description="Legal notice for the PeaC website." />
 
-<PageHero eyebrow="Imprint / Impressum" title="Imprint." />
+<PageHero title="Imprint." />
 
 <section class="wrap section">
 	<div class="prose">

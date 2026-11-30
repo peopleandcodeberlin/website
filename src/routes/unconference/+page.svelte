@@ -80,14 +80,13 @@
 />
 
 <PageHero
-	eyebrow="The unconference / how it works"
 	title="Unconference, unconference, unconference."
 	lede="Minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla."
 >
 	{#snippet art()}
 		<enhanced:img
-			src="#lib/assets/art/orbit.jpg"
-			alt="Interlinked loops of liquid chrome, like three rings holding on to each other."
+			src="#lib/assets/photos/laptops.jpg"
+			alt="People sitting together with laptops, one of them pointing at a screen while explaining something."
 			sizes="(max-width: 860px) 100vw, 40vw"
 			fetchpriority="high"
 		/>
@@ -109,7 +108,6 @@
 
 <section class="day-flow" aria-labelledby="day-heading">
 	<div class="wrap section">
-		<p class="label">A day at PeaC</p>
 		<h2 id="day-heading" class="h2">Day, day, day</h2>
 		<ol class="steps">
 			{#each steps as s, i (s.title)}
@@ -125,7 +123,6 @@
 
 <section class="wrap section two-feet">
 	<div class="feet-copy">
-		<p class="label">The one rule</p>
 		<h2 class="h2">Sessions, sessions, sessions</h2>
 		<div class="prose">
 			<p>
@@ -146,14 +143,13 @@
 <section class="wrap section low-ai">
 	<figure>
 		<enhanced:img
-			src="#lib/assets/art/fold.jpg"
-			alt="A close-up of folded liquid silver with soft pastel reflections."
+			src="#lib/assets/photos/pitch.jpg"
+			alt="Two people in front of a screen, one pitching a session into a microphone."
 			sizes="(max-width: 860px) 100vw, 45vw"
 			loading="lazy"
 		/>
 	</figure>
 	<div class="prose">
-		<p class="label">Low-AI</p>
 		<h2>Low-AI, low-ai, low-ai</h2>
 		<p>
 			Anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis.
@@ -168,7 +164,6 @@
 </section>
 
 <section class="wrap section">
-	<p class="label">Rooms with a purpose</p>
 	<h2 class="h2">Rooms, rooms, rooms</h2>
 	<ul class="rooms">
 		{#each rooms as room (room.code)}
@@ -180,7 +175,6 @@
 <section class="care">
 	<div class="wrap section care-inner">
 		<div>
-			<p class="label">Taking up space</p>
 			<h2 class="h2">Space, space, space</h2>
 		</div>
 		<div class="prose">
@@ -196,7 +190,6 @@
 </section>
 
 <section class="wrap section faq">
-	<p class="label">Questions</p>
 	<h2 class="h2">Questions, questions, questions</h2>
 	<dl>
 		{#each faq as item (item.q)}

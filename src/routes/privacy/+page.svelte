@@ -6,7 +6,6 @@
 <Seo title="Privacy" description="How the PeaC website handles your data: as little as possible." />
 
 <PageHero
-	eyebrow="Privacy / Datenschutz"
 	title="Privacy."
 	lede="Short version: this website doesn’t track you."
 />

@@ -20,10 +20,18 @@
 />
 
 <PageHero
-	eyebrow="Schedule / first draft"
 	title="Schedule, schedule, schedule."
 	lede="Est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad."
-/>
+>
+	{#snippet art()}
+		<enhanced:img
+			src="#lib/assets/photos/board-wall.jpg"
+			alt="The session board on a glass wall in a sunny office."
+			sizes="(max-width: 860px) 100vw, 40vw"
+			fetchpriority="high"
+		/>
+	{/snippet}
+</PageHero>
 
 <section class="wrap section">
 	<div class="days">
@@ -53,7 +61,6 @@
 <section class="night">
 	<div class="wrap night-inner">
 		<div>
-			<p class="label">Friday / from 20:00</p>
 			<h2>Dancefloor, dancefloor, dancefloor</h2>
 		</div>
 		<p class="night-copy">

@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import { nav } from '#lib/content.ts';
-	import Mark from './Mark.svelte';
+	import ChromeMark from './lab/ChromeMark.svelte';
 
 	let open = $state(false);
 	afterNavigate(() => (open = false));
@@ -10,12 +10,10 @@
 	const isCurrent = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 </script>
 
-<div class="draft label">Draft site / dates are set, everything else may still change</div>
-
 <header class="header">
 	<div class="wrap bar">
 		<a class="brand" href="/" aria-label="PeaC, People and Code: home">
-			<Mark size={24} />
+			<ChromeMark size={36} />
 			<span class="word">PeaC</span>
 			<span class="sub label">People and code<br />↳ low-AI unconference</span>
 		</a>
@@ -42,19 +40,13 @@
 				{/each}
 			</ul>
 			<a class="cta label" href="/registration" aria-current={isCurrent('/registration') ? 'page' : undefined}>
-				Registration <span aria-hidden="true">↗</span>
+				Registration <span aria-hidden="true">→</span>
 			</a>
 		</nav>
 	</div>
 </header>
 
 <style>
-	.draft {
-		background: var(--lime);
-		text-align: center;
-		padding: 0.4rem var(--gutter);
-		font-size: 0.625rem;
-	}
 	.header {
 		position: sticky;
 		top: 0;
@@ -76,6 +68,10 @@
 		align-items: center;
 		gap: 0.6rem;
 		text-decoration: none;
+	}
+	/* the canvas leaves room for the burst; pull it in so the resting plus sits where the flat one did */
+	.brand :global(.chrome-mark) {
+		margin: -6px;
 	}
 	.word {
 		font-family: var(--display);

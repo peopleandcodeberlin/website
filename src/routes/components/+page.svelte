@@ -1,9 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
-	import Mark from '#lib/components/Mark.svelte';
 	import PixelCluster from '#lib/components/PixelCluster.svelte';
 	import Specimen from '#lib/components/lab/Specimen.svelte';
-	import LiquidMetal from '#lib/components/lab/LiquidMetal.svelte';
 	import PixelButton from '#lib/components/lab/PixelButton.svelte';
 	import ScrambleText from '#lib/components/lab/ScrambleText.svelte';
 	import PixelDissolve from '#lib/components/lab/PixelDissolve.svelte';
@@ -18,12 +16,6 @@
 	import heroUrl from '#lib/assets/art/hero-loop.jpg';
 	import latticeUrl from '#lib/assets/art/lattice.jpg';
 
-	// playground knobs for the cushion
-	let dome = $state(0.45);
-	let film = $state(0.8);
-	let bevel = $state(34);
-	let radius = $state(38);
-	let idle = $state(1);
 	let tab = $state(0);
 
 	// chrome text follows the pointer
@@ -88,100 +80,25 @@
 	</div>
 </section>
 
-<!-- LIQUID BUTTONS -->
-<section class="wrap block">
-	<header class="bh">
-		<span class="label">01</span>
-		<h2>Liquid metal buttons</h2>
-		<p class="muted">Cushions of chrome. They follow the cursor, dent when pressed and wobble after a click.</p>
-	</header>
-	<div class="grid">
-		<Specimen name="Chrome pill" use="Primary call to action" tone="paper">
-			<LiquidMetal class="lbl" style="padding: 1.15rem 2.2rem">
-				Join the circle <span aria-hidden="true">↗</span>
-			</LiquidMetal>
-		</Specimen>
-		<Specimen name="Cushion" use="Icon button / card artwork" tone="field">
-			<LiquidMetal style="width: 150px; height: 150px" radius={42} dome={0.6} film={0.9} bevel={38} label="PeaC">
-				<Mark size={34} />
-			</LiquidMetal>
-		</Specimen>
-		<Specimen name="Drops" use="Round icon buttons" tone="paper">
-			<LiquidMetal style="width: 84px; height: 84px" label="Open">↗</LiquidMetal>
-			<LiquidMetal style="width: 64px; height: 64px" label="Play" film={0.9}>▶</LiquidMetal>
-			<LiquidMetal style="width: 48px; height: 48px" label="Add">+</LiquidMetal>
-		</Specimen>
-		<Specimen name="Lime chrome" use="Brand accent version" tone="paper">
-			<LiquidMetal class="lbl" style="padding: 1.15rem 2.2rem" tint={[0.84, 1, 0.42]} film={0.25}>
-				Registration <span aria-hidden="true">↗</span>
-			</LiquidMetal>
-		</Specimen>
-		<Specimen name="Dark mirror" use="On dark sections" tone="ink">
-			<LiquidMetal class="lbl dark" style="padding: 1.15rem 2.2rem" tint={[0.32, 0.33, 0.37]} film={0.7}>
-				Dancefloor <span aria-hidden="true">→</span>
-			</LiquidMetal>
-		</Specimen>
-		<Specimen name="Magnetic" use="Leans towards the cursor" tone="paper">
-			<LiquidMetal class="lbl" style="padding: 1.3rem 2.6rem" magnetic={1} radius={18} bevel={20}>
-				Propose a session
-			</LiquidMetal>
-		</Specimen>
-	</div>
-
-	<div class="play">
-		<div class="play-stage">
-			<LiquidMetal
-				as="div"
-				style="width: min(420px, 80vw); height: 240px"
-				{dome}
-				{film}
-				{bevel}
-				{radius}
-				{idle}
-				label="Playground cushion"
-			>
-				<span class="play-label label">Press me</span>
-			</LiquidMetal>
-		</div>
-		<div class="knobs">
-			<p class="label">Playground</p>
-			<label>Dome <input type="range" min="0" max="1.2" step="0.01" bind:value={dome} /><output>{dome.toFixed(2)}</output></label>
-			<label>Oil film <input type="range" min="0" max="1" step="0.01" bind:value={film} /><output>{film.toFixed(2)}</output></label>
-			<label>Edge <input type="range" min="6" max="110" step="1" bind:value={bevel} /><output>{bevel}px</output></label>
-			<label>Corner <input type="range" min="0" max="120" step="1" bind:value={radius} /><output>{radius}px</output></label>
-			<label>Idle flow <input type="range" min="0" max="3" step="0.05" bind:value={idle} /><output>{idle.toFixed(2)}</output></label>
-		</div>
-	</div>
-</section>
-
 <!-- PIXEL BUTTONS -->
 <section class="wrap block">
 	<header class="bh">
-		<span class="label">02</span>
+		<span class="label">01</span>
 		<h2>Pixel buttons</h2>
 		<p class="muted">Discrete, stepped, a little bit 8-bit. Hover each one.</p>
 	</header>
 	<div class="grid">
 		<Specimen name="Pixel fill" use="Secondary buttons">
-			<PixelButton variant="fill">Read the story <span aria-hidden="true">↗</span></PixelButton>
-		</Specimen>
-		<Specimen name="Dissolve" use="Chrome → pixel, as a button">
-			<PixelButton variant="dissolve">Bring an idea <span aria-hidden="true">→</span></PixelButton>
+			<PixelButton variant="fill">Read the story <span aria-hidden="true">→</span></PixelButton>
 		</Specimen>
 		<Specimen name="Corner creep" use="Nav call to action">
-			<PixelButton variant="corner">Schedule <span aria-hidden="true">↗</span></PixelButton>
-		</Specimen>
-		<Specimen name="Stacked shadow" use="Press feels physical">
-			<PixelButton variant="stack">Patch in <span aria-hidden="true">↗</span></PixelButton>
+			<PixelButton variant="corner">Schedule <span aria-hidden="true">→</span></PixelButton>
 		</Specimen>
 		<Specimen name="Ghost steps" use="Playful links">
 			<PixelButton variant="ghost">Code of conduct</PixelButton>
 		</Specimen>
-		<Specimen name="Marching border" use="Loading / waiting states">
-			<PixelButton variant="march">Opens Feb 2027</PixelButton>
-		</Specimen>
 		<Specimen name="Scramble label" use="Mono links and labels" span={3}>
-			<PixelButton variant="fill"><ScrambleText text="Join the circle" /> <span aria-hidden="true">↗</span></PixelButton>
+			<PixelButton variant="fill"><ScrambleText text="Join the circle" /> <span aria-hidden="true">→</span></PixelButton>
 			<a class="scramble-link label" href="/schedule"><ScrambleText text="Fri 21 – Sat 22 May 2027" /></a>
 			<a class="scramble-link label" href="/unconference"><ScrambleText text="Low-AI / high signal" /></a>
 		</Specimen>
@@ -191,20 +108,11 @@
 <!-- CARDS -->
 <section class="wrap block">
 	<header class="bh">
-		<span class="label">03</span>
+		<span class="label">02</span>
 		<h2>Cards</h2>
 		<p class="muted">Containers that carry the material without shouting over the content.</p>
 	</header>
 	<div class="grid">
-		<Specimen name="Liquid card" use="Sponsoring packages, highlights" tone="field" tall>
-			<LiquidMetal as="div" style="width: min(340px, 78vw); height: 210px" radius={30} bevel={28} dome={0.2} film={0.7}>
-				<span class="lcard">
-					<span class="label">Fri / 13:00</span>
-					<strong>Friday lunch</strong>
-					<span class="label">Open for a sponsor</span>
-				</span>
-			</LiquidMetal>
-		</Specimen>
 		<Specimen name="Tilt + iridescent rim" use="Image cards" tall>
 			<div style="width: min(300px, 78vw)">
 				<TiltCard>
@@ -243,7 +151,7 @@
 <!-- IMAGES -->
 <section class="wrap block">
 	<header class="bh">
-		<span class="label">04</span>
+		<span class="label">03</span>
 		<h2>Images that react</h2>
 		<p class="muted">Take any render and give it pixel behaviour.</p>
 	</header>
@@ -260,7 +168,7 @@
 <!-- SURFACES -->
 <section class="wrap block">
 	<header class="bh">
-		<span class="label">05</span>
+		<span class="label">04</span>
 		<h2>Surfaces</h2>
 		<p class="muted">Backgrounds that move when you do.</p>
 	</header>
@@ -282,7 +190,7 @@
 <!-- TYPE -->
 <section class="wrap block">
 	<header class="bh">
-		<span class="label">06</span>
+		<span class="label">05</span>
 		<h2>Type</h2>
 		<p class="muted">Headlines with a bit of material.</p>
 	</header>
@@ -305,7 +213,7 @@
 <!-- SMALL THINGS -->
 <section class="wrap block">
 	<header class="bh">
-		<span class="label">07</span>
+		<span class="label">06</span>
 		<h2>Small things</h2>
 		<p class="muted">Details for states, progress and navigation.</p>
 	</header>
@@ -421,78 +329,12 @@
 		gap: 1rem;
 	}
 
-	:global(.liquid.lbl) {
-		font-family: var(--mono);
-		font-size: 0.8125rem;
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-	:global(.liquid.dark) {
-		color: #fff;
-	}
-	:global(.liquid.dark .content) {
-		text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
-	}
-
-	.play {
-		margin-top: 1rem;
-		display: grid;
-		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-		border: 1px solid var(--line);
-		background: var(--card);
-	}
-	.play-stage {
-		display: grid;
-		place-items: center;
-		min-height: 400px;
-		background: var(--field);
-		padding: 3rem 1rem;
-	}
-	.play-label {
-		font-size: 0.8125rem;
-	}
-	.knobs {
-		display: grid;
-		gap: 1.1rem;
-		align-content: center;
-		padding: 2rem;
-	}
-	.knobs label {
-		display: grid;
-		grid-template-columns: 5.5rem minmax(0, 1fr) 3.5rem;
-		gap: 0.8rem;
-		align-items: center;
-		font-size: 0.875rem;
-	}
-	.knobs output {
-		font-family: var(--mono);
-		font-size: 0.75rem;
-		text-align: right;
-		font-variant-numeric: tabular-nums;
-	}
-	input[type='range'] {
-		accent-color: var(--ink);
-		width: 100%;
-	}
-
 	.scramble-link {
 		text-decoration: none;
 		border-bottom: 1px solid var(--ink);
 		padding-bottom: 0.2rem;
 	}
 
-	.lcard {
-		display: grid;
-		gap: 0.4rem;
-		text-align: center;
-		justify-items: center;
-	}
-	.lcard strong {
-		font-family: var(--display);
-		font-weight: 500;
-		font-size: 1.6rem;
-	}
 	.tc-body {
 		padding: 1rem 1.1rem 1.2rem;
 		display: grid;
@@ -828,7 +670,6 @@
 		.grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.play,
 		.mock {
 			grid-template-columns: 1fr;
 		}

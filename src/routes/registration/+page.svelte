@@ -11,7 +11,7 @@
 		},
 		{
 			title: 'Add yourself',
-			text: 'Commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non.'
+			text: 'Ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia.'
 		},
 		{
 			title: 'Open a pull request',
@@ -26,7 +26,6 @@
 />
 
 <PageHero
-	eyebrow="Registration / opens {site.registrationOpens}"
 	title="Registration, registration, registration."
 	lede="Ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure."
 />
@@ -50,7 +49,6 @@
 
 <section class="wrap section why">
 	<div>
-		<p class="label">Why a pull request?</p>
 		<h2>Pull request, pull request, pull request</h2>
 	</div>
 	<div class="prose">

@@ -15,14 +15,13 @@
 />
 
 <PageHero
-	eyebrow="Sponsoring / food & drinks"
 	title="Sponsoring, sponsoring, sponsoring."
 	lede="Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non."
 >
 	{#snippet art()}
 		<enhanced:img
-			src="#lib/assets/art/pillow.jpg"
-			alt="A soft, square chrome cushion with a lilac and pink reflection in its dent."
+			src="#lib/assets/photos/stickers.jpg"
+			alt="A table covered in tech stickers, someone reaching for one."
 			sizes="(max-width: 860px) 100vw, 40vw"
 			fetchpriority="high"
 		/>
@@ -32,13 +31,8 @@
 <section class="wrap section">
 	<div class="head">
 		<div>
-			<p class="label">Packages</p>
 			<h2>Packages, packages, packages</h2>
 		</div>
-		<p class="muted note">
-			Each package covers one meal for everyone, {site.capacity} people. Amounts depend on the final
-			headcount and caterer, so we’ll agree on them together.
-		</p>
 	</div>
 
 	<div class="menu" role="table" aria-label="Sponsoring packages by day and meal">
@@ -89,15 +83,6 @@
 				<li>Occaecat cupidatat non proident sunt in culpa qui officia.</li>
 			</ul>
 		</div>
-		<div>
-			<p class="label">What we don’t do</p>
-			<ul class="no">
-				<li>No booths, no stands, no swag tables.</li>
-				<li>No sponsored talks. Sessions come from the marketplace.</li>
-				<li>No attendee lists or contact data.</li>
-				<li>No venue sponsorship.</li>
-			</ul>
-		</div>
 	</div>
 </section>
 
@@ -130,9 +115,6 @@
 	.contact h2 {
 		font-size: var(--step-4);
 		margin-top: 1rem;
-	}
-	.note {
-		max-width: 30rem;
 	}
 
 	.menu {
@@ -197,8 +179,7 @@
 	}
 	.terms-inner {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: clamp(2rem, 6vw, 6rem);
+		max-width: 52rem;
 	}
 	.terms ul {
 		list-style: none;
@@ -218,9 +199,6 @@
 		left: 0.2rem;
 		font-family: var(--mono);
 	}
-	.terms .no li::before {
-		content: '×';
-	}
 
 	.contact {
 		display: grid;
@@ -237,9 +215,6 @@
 		.meal {
 			grid-column: 1 / -1;
 			padding-top: 0;
-		}
-		.terms-inner {
-			grid-template-columns: 1fr;
 		}
 	}
 	@media (max-width: 560px) {

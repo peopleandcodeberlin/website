@@ -7,8 +7,10 @@
 		arrow?: '↗' | '→' | '↓' | '';
 		children: Snippet;
 	};
-	let { href, variant = 'primary', arrow = '↗', children }: Props = $props();
+	let { href, variant = 'primary', arrow, children }: Props = $props();
 	const external = $derived(/^https?:/.test(href));
+	// ↗ only for links that open a new tab
+	const icon = $derived(arrow ?? (external ? '↗' : '→'));
 </script>
 
 <a
@@ -18,7 +20,7 @@
 	rel={external ? 'noopener noreferrer' : undefined}
 >
 	<span>{@render children()}</span>
-	{#if arrow}<span class="arrow" aria-hidden="true">{arrow}</span>{/if}
+	{#if icon}<span class="arrow" aria-hidden="true">{icon}</span>{/if}
 </a>
 
 <style>

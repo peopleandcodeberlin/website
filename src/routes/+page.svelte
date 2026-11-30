@@ -1,13 +1,12 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
-	import PixelCluster from '#lib/components/PixelCluster.svelte';
+	import SpotsGrid from '#lib/components/SpotsGrid.svelte';
 	import WikiCard from '#lib/components/WikiCard.svelte';
-	import PhotoPlaceholder from '#lib/components/PhotoPlaceholder.svelte';
+	import OilSlick from '#lib/components/lab/OilSlick.svelte';
 	import SectionHead from '#lib/components/SectionHead.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { participants } from '#lib/participants/participants.ts';
 	import { site, sampleSessions, rooms, schedule, packages } from '#lib/content.ts';
-
-	const heroPixels = ['....l.Lw', '..lw.wl.', '.wl.lWl.', 'lw.wl.wl', '.lwL.w..'];
 </script>
 
 <Seo />
@@ -16,7 +15,9 @@
 <section class="hero">
 	<div class="hero-copy">
 		<p class="label">{site.city} / {site.dates.short} / unconference × low-AI programming</p>
-		<h1>People<br />and code.</h1>
+		<h1 aria-label="People and Code.">
+			<span aria-hidden="true"><b>Pe</b>ople<br /><b>a</b>nd <b>C</b>ode.</span>
+		</h1>
 		<p class="lede">
 			Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi.
 		</p>
@@ -24,23 +25,16 @@
 			<Button href="/registration">Registration opens {site.registrationOpens}</Button>
 			<Button href="/unconference" variant="outline">How it works</Button>
 		</div>
-		<p class="label muted facts">
-			{site.price} / {site.capacity} people<br />Two days in {site.city}, venue to be announced
-		</p>
 	</div>
 
 	<div class="hero-art">
 		<enhanced:img
-			src="#lib/assets/art/hero-loop.jpg"
-			alt="A loop of liquid chrome with a pale lilac sheen, floating over a soft shadow."
+			src="#lib/assets/photos/audience.jpg"
+			alt="A bright room full of people sitting in rows, listening."
 			sizes="(max-width: 860px) 100vw, 58vw"
 			fetchpriority="high"
 		/>
-		<PixelCluster class="hero-pixels" pattern={heroPixels} cell={18} gap={3} />
-		<dl class="hero-meta label">
-			<div><dt>Date</dt><dd>Fri 21 – Sat 22 May 2027</dd></div>
-			<div><dt>Location</dt><dd>{site.city}, venue {site.venue ?? 'TBA'}</dd></div>
-		</dl>
+		<SpotsGrid class="hero-pixels" taken={participants.length} total={site.spots} />
 	</div>
 </section>
 
@@ -54,7 +48,7 @@
 <!-- FORMAT -->
 <section class="wrap section format">
 	<div class="format-copy">
-		<SectionHead eyebrow="01 / The format">Unconference, unconference, unconference</SectionHead>
+		<SectionHead>Unconference, unconference, unconference</SectionHead>
 		<div class="prose">
 			<p>
 				Elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in.
@@ -70,29 +64,9 @@
 	</div>
 </section>
 
-<!-- TWO CHANNELS -->
-<section class="wrap section channels" aria-label="What you get out of it">
-	<article>
-		<PhotoPlaceholder label="Channel_A / code" />
-		<h3>Sed do eiusmod tempor incididunt ut.</h3>
-		<p>
-			Deserunt mollit anim id est laborum lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad.
-		</p>
-		<p class="label muted">Open sessions / skillshares / hands-on experiments</p>
-	</article>
-	<article>
-		<PhotoPlaceholder label="Channel_B / collaboration" />
-		<h3>Et dolore magna aliqua ut enim ad.</h3>
-		<p>
-			Ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud.
-		</p>
-		<p class="label muted">Peer learning / shared curiosity / a little techno</p>
-	</article>
-</section>
-
 <!-- SAMPLE SESSIONS -->
 <section class="wrap section sessions">
-	<SectionHead eyebrow="02 / Sessions" aside="Examples / not a lineup">Program, program, program</SectionHead>
+	<SectionHead>Program, program, program</SectionHead>
 	<ul class="session-list">
 		{#each sampleSessions as s (s.title)}
 			<li>
@@ -101,7 +75,6 @@
 						<span class="plus" aria-hidden="true"></span>
 						<span class="label muted fmt">{s.format}</span>
 						<span class="s-title">{s.title}</span>
-						<span class="label muted s-meta">{s.meta}</span>
 					</summary>
 					<p class="s-text">{s.text}</p>
 				</details>
@@ -112,7 +85,7 @@
 
 <!-- ROOMS -->
 <section class="wrap section rooms">
-	<SectionHead eyebrow="03 / Rooms" aside="Some rooms have a purpose">Rooms, rooms, rooms</SectionHead>
+	<SectionHead>Rooms, rooms, rooms</SectionHead>
 	<div class="room-grid">
 		<figure class="room-art">
 			<enhanced:img
@@ -132,14 +105,9 @@
 	</div>
 </section>
 
-<!-- TRANSITION -->
-<div class="transition" aria-hidden="true">
-	<enhanced:img src="#lib/assets/art/pixel-wave.jpg" alt="" sizes="100vw" loading="lazy" />
-</div>
-
 <!-- SCHEDULE PREVIEW -->
 <section class="wrap section schedule">
-	<SectionHead eyebrow="04 / Two days" aside="First draft of the timetable">Fri 21 & Sat 22 May 2027</SectionHead>
+	<SectionHead>Fri 21 & Sat 22 May 2027</SectionHead>
 	<div class="days">
 		{#each schedule as day (day.day)}
 			<div class="day">
@@ -169,10 +137,9 @@
 		/>
 	</figure>
 	<div class="sponsor-copy">
-		<p class="label">05 / Sponsoring</p>
 		<h2>Sponsoring, sponsoring, sponsoring</h2>
 		<p class="prose">
-			Laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui.
+			Ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est.
 		</p>
 		<ul class="chips">
 			{#each packages as p (p.id)}
@@ -187,7 +154,6 @@
 <section class="cta">
 	<div class="wrap cta-inner">
 		<div>
-			<p class="label">06 / The best part is still unwritten</p>
 			<h2>Registration, registration, registration</h2>
 			<div class="actions">
 				<Button href="/registration">Registration</Button>
@@ -206,7 +172,7 @@
 		</div>
 	</div>
 	<div class="oil" aria-hidden="true">
-		<enhanced:img src="#lib/assets/art/oil.jpg" alt="" sizes="100vw" loading="lazy" />
+		<OilSlick speed={0.07} />
 	</div>
 </section>
 
@@ -237,18 +203,20 @@
 	h1 {
 		font-size: var(--step-5);
 		font-weight: 600;
-		text-transform: uppercase;
 		line-height: 0.92;
 		letter-spacing: -0.035em;
 		margin-top: 0.6rem;
+	}
+	h1 b {
+		font-weight: inherit;
+		color: var(--lime);
+		-webkit-text-stroke: 0.035em var(--ink);
+		paint-order: stroke fill;
 	}
 	.lede {
 		font-size: var(--step-1);
 		color: var(--ink-2);
 		max-width: 34rem;
-	}
-	.facts {
-		margin-top: auto;
 	}
 	.hero-art {
 		position: relative;
@@ -262,37 +230,22 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		object-position: 55% 45%;
+		object-position: 50% 40%;
+	}
+	.hero-art::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 9rem;
+		background: linear-gradient(transparent, rgba(243, 245, 241, 0.92));
 	}
 	.hero-art :global(.hero-pixels) {
 		position: absolute;
-		right: clamp(1rem, 4vw, 3.5rem);
-		bottom: clamp(5rem, 9vw, 7rem);
-		width: clamp(120px, 14vw, 180px);
-		height: auto;
-	}
-	.hero-meta {
-		position: absolute;
-		left: clamp(1rem, 3vw, 2rem);
-		right: clamp(1rem, 3vw, 2rem);
-		bottom: 1.4rem;
-		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem 2.5rem;
-	}
-	.hero-meta div {
-		display: flex;
-		gap: 0.6rem;
-	}
-	.hero-meta dt {
-		color: var(--muted);
-	}
-	.hero-meta dt::after {
-		content: ' /';
-	}
-	.hero-meta dd {
-		margin: 0;
+		z-index: 1;
+		/* same inset as the gap between the squares */
+		right: 6px;
+		bottom: 6px;
+		width: min(384px, 44%);
 	}
 
 	/* BAND */
@@ -330,27 +283,6 @@
 		justify-items: start;
 	}
 
-	/* CHANNELS */
-	.channels {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: clamp(1.5rem, 3vw, 2.5rem);
-		padding-top: 0;
-	}
-	.channels article {
-		display: grid;
-		gap: 1rem;
-		align-content: start;
-	}
-	.channels h3 {
-		font-size: var(--step-3);
-		margin-top: 0.6rem;
-	}
-	.channels p:not(.label) {
-		color: var(--ink-2);
-		max-width: 38rem;
-	}
-
 	/* SESSIONS */
 	.session-list {
 		list-style: none;
@@ -364,7 +296,7 @@
 	summary {
 		list-style: none;
 		display: grid;
-		grid-template-columns: 1.5rem 9rem minmax(0, 1fr) auto;
+		grid-template-columns: 1.5rem 9rem minmax(0, 1fr);
 		gap: 1rem;
 		align-items: center;
 		padding: 1.3rem 0;
@@ -464,16 +396,6 @@
 		object-fit: cover;
 	}
 
-	/* TRANSITION */
-	.transition {
-		max-width: var(--max);
-		margin-inline: auto;
-	}
-	.transition :global(img) {
-		width: 100%;
-		height: auto;
-	}
-
 	/* SCHEDULE */
 	.schedule {
 		display: grid;
@@ -571,7 +493,7 @@
 		text-transform: uppercase;
 		font-weight: 500;
 		line-height: 0.95;
-		margin: 1.2rem 0 2rem;
+		margin: 0 0 2rem;
 	}
 	.cta-lede {
 		font-size: var(--step-1);
@@ -601,11 +523,6 @@
 		-webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
 		opacity: 0.55;
 	}
-	.oil :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
 
 	/* RESPONSIVE */
 	@media (max-width: 1100px) {
@@ -632,7 +549,6 @@
 			border-top: 1px solid rgba(20, 24, 20, 0.2);
 		}
 		.format,
-		.channels,
 		.sponsor,
 		.cta-inner,
 		.days {
@@ -650,9 +566,6 @@
 			grid-row: 1;
 		}
 		.s-title {
-			grid-column: 2;
-		}
-		.s-meta {
 			grid-column: 2;
 		}
 		.s-text {
