@@ -15,7 +15,7 @@
 		<a class="brand" href="/" aria-label="PeaC, People and Code: home">
 			<ChromeMark size={36} />
 			<span class="word">PeaC</span>
-			<span class="sub label">People and code<br />↳ low-AI unconference</span>
+			<span class="sub label">People and code<br />↳ 21–22 May</span>
 		</a>
 
 		<button

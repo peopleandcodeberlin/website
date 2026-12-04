@@ -3,6 +3,9 @@
 	import Mark from '#lib/components/Mark.svelte';
 	import Specimen from '#lib/components/lab/Specimen.svelte';
 	import ChromeMark from '#lib/components/lab/ChromeMark.svelte';
+	import LogoCard from '#lib/components/lab/LogoCard.svelte';
+	import * as D from '#lib/logo/draw.ts';
+	import * as P from '#lib/logo/peac.ts';
 
 	type Swatch = { token: string; hex: string; role: string; dark?: boolean };
 
@@ -123,6 +126,33 @@
 				{#each [32, 48, 72] as s (s)}<ChromeMark size={s} />{/each}
 			</span>
 		</Specimen>
+	</div>
+</section>
+
+<!-- PEAK EXPLORATIONS -->
+<section class="wrap block">
+	<header class="bh">
+		<span class="label">01c</span>
+		<h2>Explorations: PeaC as a peak</h2>
+		<p class="muted">Pixels, chrome cubes and contour lines. Every card exports a 3200 px PNG, with or without background.</p>
+	</header>
+	<div class="logos">
+		<LogoCard title="Wordmark" draw={D.wordLine('ink')} aspect={2.4} />
+		<LogoCard title="Wordmark with name" draw={D.wordLine('ink')} aspect={2.4} name />
+		<LogoCard title="Wordmark lime outline" draw={D.wordLine('outline')} aspect={2.4} name />
+		<LogoCard title="Summit e over a" draw={D.wordSummit} aspect={1.6} />
+		<LogoCard title="Stacked" draw={D.wordStack} aspect={1.2} name />
+		<LogoCard title="Climb" draw={D.wordClimb} aspect={2} />
+		<LogoCard title="Pixel peak lime" draw={D.pixelPeak} aspect={1.8} name />
+		<LogoCard title="Pixel word peak" draw={D.pixelWord} aspect={2.2} />
+		<LogoCard title="Chrome peak front" cubes={() => P.peakCubes(15)} view="front" aspect={1.8} name />
+		<LogoCard title="Chrome step pyramid" cubes={() => P.pyramidCubes(5)} aspect={1.4} />
+		<LogoCard title="Chrome letters" cubes={() => P.letterCubes(11)} view="front" aspect={2.6} name />
+		<LogoCard title="Chrome letter ridges" cubes={() => P.letterRidgeCubes(13)} view="top" aspect={2.2} />
+		<LogoCard title="Lime letters on chrome hill" cubes={() => P.letterOnPeakCubes(9)} aspect={2} name />
+		<LogoCard title="Lime cube peak" cubes={() => P.peakCubes(15)} view="iso" flat aspect={1.8} />
+		<LogoCard title="Contour" draw={D.contour()} aspect={2.4} />
+		<LogoCard title="Contour on paper" draw={D.contour({ paper: true })} aspect={2.4} name />
 	</div>
 </section>
 
@@ -412,5 +442,11 @@
 			justify-self: start;
 			text-align: left;
 		}
+	}
+	.logos {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+		align-items: start;
+		gap: 1rem;
 	}
 </style>

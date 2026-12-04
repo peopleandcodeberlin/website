@@ -14,9 +14,9 @@
 <!-- HERO -->
 <section class="hero">
 	<div class="hero-copy">
-		<p class="label">{site.city} / {site.dates.short} / unconference × low-AI programming</p>
+		<p class="label">{site.city} / {site.dates.short} / low-AI unconference</p>
 		<h1 aria-label="People and Code.">
-			<span aria-hidden="true"><b>Pe</b>ople<br /><b>a</b>nd <b>C</b>ode.</span>
+			<span aria-hidden="true"><b>Pe</b>ople<br /><b>a</b>nd <b>C</b>ode</span>
 		</h1>
 		<p class="lede">
 			Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi.
